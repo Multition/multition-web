@@ -52,7 +52,7 @@ const vietnamese = {
     profile: {
       name: 'Hồ sơ',
       title: 'Cho đồng đội thấy bạn đã làm gì.',
-      description: 'Giới thiệu kỹ năng, lịch rảnh và dự án đã làm. Thêm CV, portfolio hoặc thành tích để người khác hiểu rõ kinh nghiệm của bạn.',
+      description: 'Giới thiệu kỹ năng, lịch rảnh và dự án đã làm. Bạn có thể chọn chia sẻ CV khi gửi đơn để người tuyển hiểu rõ kinh nghiệm của bạn.',
       alt: 'Hồ sơ thành viên Multition với kỹ năng và dự án',
     },
     chat: {
@@ -65,7 +65,7 @@ const vietnamese = {
   workflowTitle: 'Bạn đang ở bước nào?',
   paths: [
     { title: 'Mình đang tìm đội', description: 'Tìm cuộc thi bạn muốn tham gia, xem đội nào đang thiếu vai trò phù hợp rồi gửi ứng tuyển.', href: '#tinh-nang-team', action: 'Xem cách tìm đội' },
-    { title: 'Đội mình đang tìm người', description: 'Đăng vị trí còn thiếu và mức cam kết. Dựa vào hồ sơ để chọn người bạn muốn mời trao đổi.', href: '#tinh-nang-profile', action: 'Xem hồ sơ mẫu' },
+    { title: 'Đội mình đang tìm người', description: 'Đăng vị trí còn thiếu và mức cam kết. Xem hồ sơ của những người đã ứng tuyển rồi duyệt ứng viên phù hợp.', href: '#tinh-nang-profile', action: 'Xem hồ sơ mẫu' },
   ],
   faqTitle: 'Câu hỏi thường gặp',
   questions: [
@@ -121,7 +121,7 @@ const english: typeof vietnamese = {
     profile: {
       name: 'Profile',
       title: 'Show teammates what you’ve done.',
-      description: 'Share your skills, availability and past work. Add your résumé, portfolio or achievements to show what you can contribute.',
+      description: 'Share your skills, availability and past work. Choose whether to share your résumé when applying so team leads can see what you can contribute.',
       alt: 'Multition member profile with skills and projects',
     },
     chat: {
@@ -134,7 +134,7 @@ const english: typeof vietnamese = {
   workflowTitle: 'Where are you starting?',
   paths: [
     { title: 'I’m looking for a team', description: 'Choose a competition, find a team with a role that fits you, and send an application.', href: '#tinh-nang-team', action: 'See how to find a team' },
-    { title: 'My team needs someone', description: 'Post the role and the time commitment. Browse profiles and invite people you’d like to talk to.', href: '#tinh-nang-profile', action: 'See a sample profile' },
+    { title: 'My team needs someone', description: 'Post the role and the time commitment. Review incoming applications and approve the right candidate for your team.', href: '#tinh-nang-profile', action: 'See a sample profile' },
   ],
   faqTitle: 'Frequently asked questions',
   questions: [

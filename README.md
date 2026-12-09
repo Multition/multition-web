@@ -39,10 +39,10 @@ Footer dẫn đến [case study Multition trên Behance](https://www.behance.net
 
 ## Build và hosting
 
-Trang sử dụng React, TypeScript và Vite, có thể triển khai dưới dạng static site trên Render, Vercel, Netlify hoặc GitHub Pages.
+Trang sử dụng React, TypeScript và Vite. Assignment 3 dự kiến phát hành bản build tĩnh bằng Cloudflare Workers Static Assets.
 
 - Build command: `npm ci && npm run build`
-- Publish/output directory: `dist`
+- Thư mục assets công khai: `dist/`
 - Không cần backend hoặc biến môi trường cho landing page.
 - Nếu host dưới thư mục con, build bằng `npm run build -- --base=/ten-thu-muc/`.
 
@@ -54,4 +54,4 @@ Tham khảo các trang [Partiful](https://partiful.com/) và [Luma](https://luma
 
 ## Git và bản phát hành
 
-Kết nối dự án Vercel với repo `Multition/multition-web`, chọn `main` làm Production Branch và dùng các thiết lập build ở trên. Khi có APK đã kiểm chứng, cập nhật link tải, ảnh chụp app thực tế, hướng dẫn cài và kênh phản hồi.
+Sản phẩm Assignment 2 có tại [Multition trên Vercel](https://multition-web.vercel.app/). Với Assignment 3, build từ nhánh `main` đã qua CI và đưa `dist/` lên Cloudflare. Khi có APK đã kiểm chứng, cập nhật link GitHub Release, ảnh chụp app thực tế, hướng dẫn cài và kênh phản hồi.
