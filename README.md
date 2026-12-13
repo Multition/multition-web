@@ -54,4 +54,6 @@ Tham khảo các trang [Partiful](https://partiful.com/) và [Luma](https://luma
 
 ## Git và bản phát hành
 
+Trần Nhật Bảo Anh phụ trách nội dung landing page và phát hành bản Assignment 3. [Phân công Assignment 3](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-handoff.md)
+
 Sản phẩm Assignment 2 có tại [Multition trên Vercel](https://multition-web.vercel.app/). Với Assignment 3, build từ nhánh `main` đã qua CI và đưa `dist/` lên Cloudflare. Khi có APK đã kiểm chứng, cập nhật link GitHub Release, ảnh chụp app thực tế, hướng dẫn cài và kênh phản hồi.
