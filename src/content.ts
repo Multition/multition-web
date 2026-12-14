@@ -6,7 +6,7 @@ export const navigation = [
   ['#faq', 'faq'],
 ] as const;
 
-export const screenIds = ['competitions', 'team', 'profile', 'chat'] as const;
+export const screenIds = ['competitions', 'team', 'proposal', 'profile', 'chat'] as const;
 type ScreenId = typeof screenIds[number];
 
 const vietnamese = {
@@ -40,14 +40,20 @@ const vietnamese = {
     competitions: {
       name: 'Cuộc thi',
       title: 'Chọn cuộc thi đáng để thử sức.',
-      description: 'Lướt qua các cuộc thi trong lĩnh vực bạn quan tâm. Xem ban tổ chức, thể lệ và thông tin mùa thi trước khi tìm đội.',
+      description: 'Xem cuộc thi nổi bật trên Trang chủ hoặc tìm theo từ khóa ở mục Tìm kiếm. Mở một cuộc thi để xem thông tin chính thức và các đội đang tuyển cho cuộc thi đó.',
       alt: 'Màn hình tìm cuộc thi theo từ khóa, có tab Đội đang tuyển và Cuộc thi',
     },
     team: {
       name: 'Tìm đội',
       title: 'Biết đội đang cần ai.',
-      description: 'Xem đội còn thiếu vai trò nào, cần kỹ năng gì và dành bao nhiêu thời gian mỗi tuần. Ứng tuyển khi thấy mình phù hợp.',
+      description: 'Xem vai trò, kỹ năng và thời gian đội cần. Gửi đơn ngay từ bài tuyển, chọn chia sẻ CV nếu muốn và theo dõi phản hồi trong mục Ứng tuyển của tôi.',
       alt: 'Chi tiết bài tuyển UI/UX Designer của đội Nova',
+    },
+    proposal: {
+      name: 'Đăng tuyển',
+      title: 'Đăng tuyển kể cả khi chưa có cuộc thi.',
+      description: 'Chọn một cuộc thi có sẵn hoặc đề xuất cuộc thi mới ngay trong form đăng tuyển. Trong lúc chờ xác minh, cuộc thi chỉ hiện kèm bài tuyển và ứng viên vẫn có thể gửi đơn.',
+      alt: 'Form đề xuất cuộc thi và đăng tuyển trên Multition',
     },
     profile: {
       name: 'Hồ sơ',
@@ -59,19 +65,20 @@ const vietnamese = {
       name: 'Trò chuyện',
       title: 'Trao đổi trước khi chốt đội.',
       description: 'Nhắn trực tiếp để bàn về vai trò, khung giờ và mục tiêu. Khi đã vào đội, tiếp tục phối hợp qua chat nhóm.',
-      alt: 'Cuộc trò chuyện trực tiếp giữa hai thành viên Multition',
+      alt: 'Màn hình chat nhóm của đội Nova trên Multition',
     },
   } satisfies Record<ScreenId, { name: string; title: string; description: string; alt: string }>,
   workflowTitle: 'Bạn đang ở bước nào?',
   paths: [
     { title: 'Mình đang tìm đội', description: 'Tìm cuộc thi bạn muốn tham gia, xem đội nào đang thiếu vai trò phù hợp rồi gửi ứng tuyển.', href: '#tinh-nang-team', action: 'Xem cách tìm đội' },
-    { title: 'Đội mình đang tìm người', description: 'Đăng vị trí còn thiếu và mức cam kết. Xem hồ sơ của những người đã ứng tuyển rồi duyệt ứng viên phù hợp.', href: '#tinh-nang-profile', action: 'Xem hồ sơ mẫu' },
+    { title: 'Đội mình đang tìm người', description: 'Đăng vai trò cần bổ sung, xem hồ sơ ứng viên và chấp nhận người phù hợp sau khi cuộc thi đã được xác minh.', href: '#tinh-nang-proposal', action: 'Xem cách đăng tuyển' },
   ],
   faqTitle: 'Câu hỏi thường gặp',
   questions: [
     { question: 'Multition dành cho ai?', answer: 'Multition dành cho học sinh, sinh viên muốn tìm đồng đội cho các cuộc thi như hackathon, giải case kinh doanh, marketing và thiết kế.' },
     { question: 'Mình có cần lập đội trước không?', answer: 'Bạn có thể bắt đầu một mình và ứng tuyển vào đội. Nếu đã có nhóm, bạn có thể đăng bài tìm thêm thành viên.' },
-    { question: 'Mình có thể thử ở đâu?', answer: 'Nút “Thử bản demo” mở prototype tương tác để bạn thử hành trình tìm cuộc thi, xem hồ sơ và ứng tuyển. Prototype dùng dữ liệu mẫu để minh họa.' },
+    { question: 'Ai xác minh cuộc thi được đề xuất?', answer: 'Quản trị viên Multition kiểm tra nguồn và có thể chỉnh tên, ban tổ chức hoặc link chính thức. Cuộc thi đã xác minh mới hiện riêng trong danh mục tìm kiếm. Nếu được chọn làm nổi bật, cuộc thi cũng hiện trên Trang chủ.' },
+    { question: 'Mình có thể thử ở đâu?', answer: 'Nút “Thử bản demo” mở prototype Figma với dữ liệu mẫu. Bạn có thể tìm cuộc thi, xem bài tuyển và thử gửi đơn.' },
   ],
   closingTitle: 'Bắt đầu từ cuộc thi bạn thích.',
   closingDescription: 'Thử khám phá cuộc thi và tìm một đội hợp với bạn.',
@@ -109,14 +116,20 @@ const english: typeof vietnamese = {
     competitions: {
       name: 'Competitions',
       title: 'Find a competition worth entering.',
-      description: 'Explore competitions in fields you care about. Check the organizer, rules and event details before looking for a team.',
+      description: 'Browse featured competitions on Home or look them up by keyword in Search. Open a competition to see its official details and the teams recruiting for it.',
       alt: 'Keyword search with tabs for recruiting teams and competitions',
     },
     team: {
       name: 'Find a team',
       title: 'See what the team needs.',
-      description: 'Check open roles, required skills and the time commitment. Apply when it looks like a fit.',
+      description: 'Check the role, required skills and weekly commitment. Apply from the post, choose whether to share your résumé, and track the response in My Applications.',
       alt: 'Team Nova’s recruitment post for a UI/UX designer',
+    },
+    proposal: {
+      name: 'Post a role',
+      title: 'Recruit for a competition you can’t find yet.',
+      description: 'Select an existing competition or suggest one as you post a role. While verification is pending, the competition appears alongside that post and students can still apply.',
+      alt: 'Multition form for suggesting a competition while publishing a recruitment post',
     },
     profile: {
       name: 'Profile',
@@ -128,19 +141,20 @@ const english: typeof vietnamese = {
       name: 'Chat',
       title: 'Talk before you team up.',
       description: 'Discuss roles, schedules and goals one-on-one. Once you join a team, coordinate in the team chat.',
-      alt: 'A direct conversation between two Multition members',
+      alt: 'Multition team chat for Team Nova',
     },
   },
   workflowTitle: 'Where are you starting?',
   paths: [
     { title: 'I’m looking for a team', description: 'Choose a competition, find a team with a role that fits you, and send an application.', href: '#tinh-nang-team', action: 'See how to find a team' },
-    { title: 'My team needs someone', description: 'Post the role and the time commitment. Review incoming applications and approve the right candidate for your team.', href: '#tinh-nang-profile', action: 'See a sample profile' },
+    { title: 'My team needs someone', description: 'Post an open role, review applicants’ profiles and accept the right candidate once the competition is verified.', href: '#tinh-nang-proposal', action: 'See how to post a role' },
   ],
   faqTitle: 'Frequently asked questions',
   questions: [
     { question: 'Who is Multition for?', answer: 'Multition is for high school and university students looking for teammates for hackathons, business case competitions, marketing and design challenges.' },
     { question: 'Do I need a team before I start?', answer: 'You can start on your own and apply to a team. If you already have a team, post an opening to find another member.' },
-    { question: 'Where can I try it?', answer: 'Select “Try the demo” to open an interactive prototype. You can browse competitions, view profiles and apply to a team using sample data.' },
+    { question: 'Who verifies suggested competitions?', answer: 'Multition admins check the source and can update the name, organizer or official link. Verified competitions appear in the Search directory. Featured ones also appear on Home.' },
+    { question: 'Where can I try it?', answer: 'Select “Try the demo” to open the Figma prototype. You can browse competitions, open recruitment posts and try applying with sample data.' },
   ],
   closingTitle: 'Start with a competition you like.',
   closingDescription: 'Try discovering competitions and finding a team that fits.',
