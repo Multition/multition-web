@@ -39,12 +39,14 @@ Footer dẫn đến [case study Multition trên Behance](https://www.behance.net
 
 ## Build và hosting
 
-Trang sử dụng React, TypeScript và Vite. Assignment 3 dự kiến phát hành bản build tĩnh bằng Cloudflare Workers Static Assets.
+Landing page Assignment 3 được phát hành từ `dist/` bằng Cloudflare Workers Static Assets. [Multition trên Cloudflare](https://multition-web.trannhatbaoanhtnba.workers.dev/)
 
-- Build command: `npm ci && npm run build`
-- Thư mục assets công khai: `dist/`
-- Không cần backend hoặc biến môi trường cho landing page.
-- Nếu host dưới thư mục con, build bằng `npm run build -- --base=/ten-thu-muc/`.
+Sau khi Wrangler đã đăng nhập vào tài khoản Cloudflare của nhóm, dùng các lệnh dưới đây để build và phát hành lại Worker `multition-web`. Cấu hình nằm trong `wrangler.jsonc`.
+
+```bash
+npm ci
+npm run deploy
+```
 
 ## Thiết kế và nguồn tham khảo
 
@@ -56,4 +58,4 @@ Tham khảo các trang [Partiful](https://partiful.com/) và [Luma](https://luma
 
 Trần Nhật Bảo Anh phụ trách nội dung landing page và phát hành bản Assignment 3. [Phân công Assignment 3](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-handoff.md)
 
-Bản giới thiệu dùng prototype hiện có tại [Multition trên Vercel](https://multition-web.vercel.app/). Bản phát hành Assignment 3 dự kiến dùng Cloudflare Workers Static Assets và lấy `dist/` từ nhánh `main` đã qua CI. Khi có APK đã kiểm chứng, cập nhật link GitHub Release, ảnh chụp app thực tế, hướng dẫn cài và kênh phản hồi.
+Bản prototype của Assignment 2 được lưu tại [Multition trên Vercel](https://multition-web.vercel.app/). Khi có APK đã kiểm chứng, cập nhật link GitHub Release, ảnh chụp app thực tế, hướng dẫn cài và kênh phản hồi trên landing page Assignment 3.
