@@ -27,6 +27,12 @@ export default function App() {
   }, [copy, language]);
 
   useEffect(() => {
+    if (androidRelease && window.location.hash === '#download') {
+      document.getElementById('download')?.scrollIntoView();
+    }
+  }, []);
+
+  useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
