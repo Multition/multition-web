@@ -3,8 +3,8 @@ import Features from './components/Features';
 import LanguageSwitch from './components/LanguageSwitch';
 import Showcase from './components/Showcase';
 import { Brand, ExternalLink, Icon, Phone } from './components/UI';
-import { getInitialLanguage, navigation, saveLanguage, translations } from './content';
-import { base, copyrightYear, links } from './site';
+import { getInitialLanguage, navigation, releaseInfo, saveLanguage, translations } from './content';
+import { androidRelease, base, copyrightYear, links } from './site';
 import './App.css';
 
 export default function App() {
@@ -13,6 +13,10 @@ export default function App() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const main = useRef<HTMLElement>(null);
   const copy = translations[language];
+  const release = androidRelease ? releaseInfo[language] : undefined;
+  const primaryHref = release ? links.android : links.prototype;
+  const primaryLabel = release?.download ?? copy.prototype;
+  const primaryIcon = release ? 'download' : 'arrow-up';
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -51,8 +55,8 @@ export default function App() {
               saveLanguage(next);
               setLanguage(next);
             }} />
-            <ExternalLink href={links.prototype} className="button button-light nav-cta">
-              {copy.prototype} <Icon name="arrow-up" size={15} />
+            <ExternalLink href={primaryHref} className="button button-light nav-cta">
+              {primaryLabel} <Icon name={primaryIcon} size={15} />
             </ExternalLink>
             <button
               ref={menuButton}
@@ -70,8 +74,8 @@ export default function App() {
             {navigation.map(([href, key]) => (
               <a key={href} href={href} onClick={() => setMenuOpen(false)}>{copy.nav[key]}</a>
             ))}
-            <ExternalLink href={links.prototype} className="button button-light nav-mobile-cta">
-              {copy.prototype} <Icon name="arrow-up" size={16} />
+            <ExternalLink href={primaryHref} className="button button-light nav-mobile-cta">
+              {primaryLabel} <Icon name={primaryIcon} size={16} />
             </ExternalLink>
           </nav>
         </div>
@@ -84,8 +88,8 @@ export default function App() {
             <h1 id="hero-title">{copy.heroTitle} <span>{copy.heroAccent}</span></h1>
             <p className="hero-description">{copy.heroDescription}</p>
             <div className="hero-actions">
-              <ExternalLink href={links.prototype} className="button button-light">
-                {copy.prototype} <Icon name="arrow-up" size={18} />
+              <ExternalLink href={primaryHref} className="button button-light">
+                {primaryLabel} <Icon name={primaryIcon} size={18} />
               </ExternalLink>
               <a className="button button-outline" href="#san-pham">
                 {copy.nav.product} <Icon name="arrow" size={18} />
@@ -95,7 +99,12 @@ export default function App() {
           </div>
           <div className="hero-art container" role="group" aria-label={copy.heroVisual}>
             <div className="hero-orbits" aria-hidden="true" />
-            <Phone screen="interests" label={copy.interestsAlt} className="hero-phone hero-phone-left" eager />
+            <Phone
+              screen={release ? 'competitions' : 'interests'}
+              label={release ? copy.screens.competitions.alt : copy.interestsAlt}
+              className="hero-phone hero-phone-left"
+              eager
+            />
             <Phone screen="team" label={copy.screens.team.alt} className="hero-phone hero-phone-right" eager />
             <Phone screen="home" label={copy.homeAlt} className="hero-phone hero-phone-center" eager />
           </div>
@@ -112,6 +121,28 @@ export default function App() {
 
         <Showcase copy={copy} language={language} />
         <Features copy={copy} />
+
+        {release && (
+          <section className="container install-section" id="download" aria-labelledby="install-title">
+            <div className="install-card" data-reveal>
+              <div>
+                <h2 id="install-title">{release.installation}</h2>
+                <p>{release.availability}</p>
+                <div className="install-actions">
+                  <ExternalLink href={links.android} className="button button-dark">
+                    {release.download} <Icon name="download" size={18} />
+                  </ExternalLink>
+                  <ExternalLink href={links.feedback} className="text-link">
+                    {release.feedback} <Icon name="arrow-up" size={15} />
+                  </ExternalLink>
+                </div>
+              </div>
+              <ol className="install-steps">
+                {release.steps.map(step => <li key={step}>{step}</li>)}
+              </ol>
+            </div>
+          </section>
+        )}
 
         <section className="faq-section container" id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title" data-reveal>{copy.faqTitle}</h2>
@@ -130,8 +161,8 @@ export default function App() {
             <img src={`${base}multition-logo.svg`} alt="" width="64" height="51" />
             <h2 id="closing-title">{copy.closingTitle}</h2>
             <p>{copy.closingDescription}</p>
-            <ExternalLink href={links.prototype} className="button button-dark">
-              {copy.prototype} <Icon name="arrow-up" size={18} />
+            <ExternalLink href={primaryHref} className="button button-dark">
+              {primaryLabel} <Icon name={primaryIcon} size={18} />
             </ExternalLink>
           </div>
         </section>
@@ -147,6 +178,9 @@ export default function App() {
             <nav className="footer-links" aria-label={copy.footerNavigation}>
               <a href="#san-pham">{copy.nav.product}</a>
               <a href="#faq">{copy.nav.faq}</a>
+              {release && <a href="#download">{release.installation}</a>}
+              {release && <ExternalLink href={links.feedback}>{release.feedback} <Icon name="arrow-up" size={14} /></ExternalLink>}
+              {release && <ExternalLink href={links.release}>{release.releaseNotes} <Icon name="arrow-up" size={14} /></ExternalLink>}
               <ExternalLink href={links.figma}>{copy.figma} <Icon name="arrow-up" size={14} /></ExternalLink>
               {links.behance && <ExternalLink href={links.behance}>Behance <Icon name="arrow-up" size={14} /></ExternalLink>}
               <ExternalLink href={links.github}>GitHub <Icon name="arrow-up" size={14} /></ExternalLink>

@@ -4,4 +4,6 @@ Codex hỗ trợ xây bố cục landing page React, nội dung song ngữ, ph�
 
 Trong đợt bàn giao Assignment 3, Codex xuất lại ảnh Home và Search từ Figma, cập nhật mô tả ảnh EN/VI và kiểm tra bản build. Bảo Anh phụ trách nội dung và phát hành landing page.
 
+Trong đợt phát hành Android 0.1.1, Codex bổ sung chế độ build cho Cloudflare, liên kết tải APK, hướng dẫn cài đặt và kênh phản hồi. Ảnh minh họa được chụp từ APK đã ký trên Android 13 với dữ liệu pilot. Bảo Anh xác nhận định hướng phát hành và luồng đăng nhập Google của sản phẩm.
+
 Người phụ trách cần ghi phần đã tự thiết kế hoặc hiện thực, phiên bản đã kiểm chứng và mức đóng góp cuối cùng theo mục 5 của Assignment 3 sau khi review PR.
