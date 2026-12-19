@@ -1,4 +1,4 @@
-import { androidRelease, androidVersion } from './site';
+import { androidApkName, androidRelease, androidVersion } from './site';
 
 export type Language = 'vi' | 'en';
 
@@ -171,7 +171,7 @@ export const releaseInfo = {
     installation: 'Cài Multition trên Android',
     availability: `Phiên bản ${androidVersion} · Đã kiểm thử trên Android 13`,
     steps: [
-      'Tải APK về điện thoại Android và mở tệp đã tải.',
+      `Tải ${androidApkName} về điện thoại Android và mở tệp.`,
       'Làm theo hướng dẫn cài đặt của Android. Nếu được hỏi, cho phép trình duyệt cài tệp từ nguồn này.',
       'Mở Multition, chọn Tiếp tục với Google và hoàn tất hồ sơ.',
     ],
@@ -193,7 +193,7 @@ export const releaseInfo = {
     installation: 'Install Multition on Android',
     availability: `Version ${androidVersion} · Tested on Android 13`,
     steps: [
-      'Download the APK to your Android phone and open the downloaded file.',
+      `Download ${androidApkName} to your Android phone and open the file.`,
       'Follow the Android installer prompts. If Android asks, allow your browser to install the file from this source.',
       'Open Multition, select Continue with Google and complete your profile.',
     ],
