@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 
-import { base, image } from '../site';
+import { base, screenImage, screenSize } from '../site';
 
-export type IconName = 'arrow' | 'arrow-up' | 'people' | 'search' | 'check' | 'chat' | 'profile' | 'close' | 'menu' | 'spark' | 'plus';
+export type IconName = 'arrow' | 'arrow-up' | 'download' | 'people' | 'search' | 'check' | 'chat' | 'profile' | 'close' | 'menu' | 'spark' | 'plus';
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, ReactNode> = {
     arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
     'arrow-up': <path d="M5 19 19 5M5 5h14v14" />,
+    download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />,
     people: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>,
     search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></>,
     check: <path d="m5 12 4 4L19 6" />,
@@ -29,5 +30,5 @@ export function ExternalLink({ href, children, className = '' }: { href: string;
 }
 
 export function Phone({ screen, label, className = '', eager = false }: { screen: string; label: string; className?: string; eager?: boolean }) {
-  return <div className={`phone ${className}`}><img src={image(`${screen}.png`)} alt={label} width="375" height="812" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>;
+  return <div className={`phone ${className}`}><img src={screenImage(screen)} alt={label} {...screenSize} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>;
 }

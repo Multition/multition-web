@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { screenIds } from '../content';
 import type { LandingCopy, Language } from '../content';
 import { Icon, Phone } from './UI';
-import { image } from '../site';
+import { androidRelease, screenImage, screenSize } from '../site';
 
 type Screen = typeof screenIds[number];
 
 export default function Showcase({ copy, language }: { copy: LandingCopy; language: Language }) {
   const [active, setActive] = useState<Screen>('competitions');
   const chapters = useRef<HTMLOListElement>(null);
+  const showScreenshotLanguage = language === 'en' || androidRelease;
 
   useEffect(() => {
     const items = Array.from(chapters.current?.querySelectorAll<HTMLElement>('[data-screen]') ?? []);
@@ -70,10 +71,9 @@ export default function Showcase({ copy, language }: { copy: LandingCopy; langua
               {screenIds.map(id => (
                 <img
                   key={id}
-                  src={image(`${id}.png`)}
+                  src={screenImage(id)}
                   alt=""
-                  width="375"
-                  height="812"
+                  {...screenSize}
                   loading="lazy"
                   decoding="async"
                   className={active === id ? 'tour-screen is-active' : 'tour-screen'}
@@ -81,7 +81,7 @@ export default function Showcase({ copy, language }: { copy: LandingCopy; langua
               ))}
             </div>
           </div>
-          {language === 'en' && <p className="screen-language">{copy.screenshotLanguage}</p>}
+          {showScreenshotLanguage && <p className="screen-language">{copy.screenshotLanguage}</p>}
         </div>
 
         <ol className="tour-chapters" ref={chapters}>
@@ -102,7 +102,7 @@ export default function Showcase({ copy, language }: { copy: LandingCopy; langua
           })}
         </ol>
       </div>
-      {language === 'en' && <p className="screen-language mobile-screen-language">{copy.screenshotLanguage}</p>}
+      {showScreenshotLanguage && <p className="screen-language mobile-screen-language">{copy.screenshotLanguage}</p>}
     </section>
   );
 }

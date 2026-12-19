@@ -1,3 +1,5 @@
+import { androidRelease, androidVersion } from './site';
+
 export type Language = 'vi' | 'en';
 
 export const navigation = [
@@ -161,8 +163,75 @@ const english: typeof vietnamese = {
   footerDescription: 'Find teammates for your next competition.',
 };
 
-export const translations = { vi: vietnamese, en: english };
 export type LandingCopy = typeof vietnamese;
+
+export const releaseInfo = {
+  vi: {
+    download: 'Tải APK Android',
+    installation: 'Cài Multition trên Android',
+    availability: `Phiên bản ${androidVersion} · Đã kiểm thử trên Android 13`,
+    steps: [
+      'Tải APK về điện thoại Android và mở tệp đã tải.',
+      'Làm theo hướng dẫn cài đặt của Android. Nếu được hỏi, cho phép trình duyệt cài tệp từ nguồn này.',
+      'Mở Multition, chọn Tiếp tục với Google và hoàn tất hồ sơ.',
+    ],
+    feedback: 'Gửi phản hồi',
+    releaseNotes: 'Thông tin bản phát hành',
+    screenshotLanguage: 'Ảnh chụp từ bản Android.',
+    teamAlt: 'Chi tiết bài tuyển có số suất, kỹ năng và thời lượng tham gia',
+    proposalAlt: 'Form đăng bài tuyển của Multition',
+    profileAlt: 'Màn hình quyền riêng tư và hướng dẫn chia sẻ CV trong Multition',
+    chatAlt: 'Màn hình chat nhóm của đội Multition Case Team',
+    pilotQuestion: {
+      question: 'Mình có thể thử ứng tuyển ở đâu?',
+      answer: 'Tìm Multition Campus Case Challenge (Pilot) trong app. Đây là cuộc thi mô phỏng, có bài tuyển mẫu để thử ứng tuyển và theo dõi phản hồi.',
+    },
+    closingDescription: 'Tải Multition để tìm cuộc thi, ứng tuyển vào đội và trao đổi với đồng đội.',
+  },
+  en: {
+    download: 'Download for Android',
+    installation: 'Install Multition on Android',
+    availability: `Version ${androidVersion} · Tested on Android 13`,
+    steps: [
+      'Download the APK to your Android phone and open the downloaded file.',
+      'Follow the Android installer prompts. If Android asks, allow your browser to install the file from this source.',
+      'Open Multition, select Continue with Google and complete your profile.',
+    ],
+    feedback: 'Send feedback',
+    releaseNotes: 'Release notes',
+    screenshotLanguage: 'Screenshots from the Android app. The app is in Vietnamese.',
+    teamAlt: 'Multition recruitment details showing open spots, skills and weekly commitment',
+    proposalAlt: 'Multition form for posting a recruitment opening',
+    profileAlt: 'Privacy settings and résumé sharing guidance in the Multition app',
+    chatAlt: 'Team chat in the Multition Android app',
+    pilotQuestion: {
+      question: 'Where can I try applying?',
+      answer: 'Search for Multition Campus Case Challenge (Pilot). It is a sample competition with a demo opening where you can try applying and tracking a response.',
+    },
+    closingDescription: 'Download Multition to find a competition, apply to a team and talk to your teammates.',
+  },
+};
+
+function withRelease(copy: LandingCopy, info: typeof releaseInfo.en): LandingCopy {
+  return {
+    ...copy,
+    productStatus: info.availability,
+    screenshotLanguage: info.screenshotLanguage,
+    screens: {
+      ...copy.screens,
+      team: { ...copy.screens.team, alt: info.teamAlt },
+      proposal: { ...copy.screens.proposal, alt: info.proposalAlt },
+      profile: { ...copy.screens.profile, alt: info.profileAlt },
+      chat: { ...copy.screens.chat, alt: info.chatAlt },
+    },
+    questions: [...copy.questions.slice(0, -1), info.pilotQuestion],
+    closingDescription: info.closingDescription,
+  };
+}
+
+export const translations = androidRelease
+  ? { vi: withRelease(vietnamese, releaseInfo.vi), en: withRelease(english, releaseInfo.en) }
+  : { vi: vietnamese, en: english };
 
 const languageKey = 'multition-language';
 
