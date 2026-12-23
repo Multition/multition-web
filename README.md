@@ -39,7 +39,7 @@ Footer dẫn đến [case study Multition trên Behance](https://www.behance.net
 
 ## Build và hosting
 
-Landing page Android được phát hành từ `dist/` bằng Cloudflare Workers Static Assets. Trang dẫn đến bản APK, hướng dẫn cài đặt và kênh phản hồi của nhóm. [Multition trên Cloudflare](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Bản phát hành Android](https://github.com/Multition/multition-mobile/releases/tag/v0.1.2)
+Landing page Android được phát hành từ `dist/` bằng Cloudflare Workers Static Assets. Trang dẫn đến bản APK, hướng dẫn cài đặt và kênh phản hồi của nhóm. [Multition trên Cloudflare](https://multition-web.trannhatbaoanhtnba.workers.dev/) · [Bản phát hành Android](https://github.com/Multition/multition-mobile/releases/tag/v0.1.3)
 
 Sau khi Wrangler đã đăng nhập vào tài khoản Cloudflare của nhóm, dùng các lệnh dưới đây để build và phát hành lại Worker `multition-web`. Cấu hình nằm trong `wrangler.jsonc`.
 
@@ -52,7 +52,7 @@ npm run deploy
 
 ## Thiết kế và nguồn tham khảo
 
-Landing page sử dụng Inter, màu navy, teal, mint và logo bắt tay. Bản Cloudflare sử dụng ảnh chụp từ APK 0.1.2 trên Android 13. Bản prototype dùng ảnh từ [Figma Multition](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype). Cờ Việt Nam và Vương quốc Anh lấy từ [FlagCDN](https://flagcdn.com/).
+Landing page sử dụng Inter, màu navy, teal, mint và logo bắt tay. Bản Cloudflare dùng ảnh chụp ứng dụng Android. Ảnh Trang chủ và Tìm kiếm → Cuộc thi được cập nhật từ APK 0.1.3 trên Android 13. Bản prototype dùng ảnh từ [Figma Multition](https://www.figma.com/design/ENZdffcHP6mCAMzyCR0hgQ/Multition-Figma-Prototype). Cờ Việt Nam và Vương quốc Anh lấy từ [FlagCDN](https://flagcdn.com/).
 
 Tham khảo các trang [Partiful](https://partiful.com/) và [Luma](https://luma.com/) để đưa thông tin sản phẩm lên đầu. [Riverside trên Mobbin](https://mobbin.com/sites/sections/601ce269-1efe-407c-9fb5-7272f7504f43) là mẫu trình bày nhiều thiết bị trong hero. [App-ify](https://www.framer.com/marketplace/templates/app-ify/) và [Portelle](https://www.framer.com/marketplace/templates/portelle/) gợi ý cách chuyển màn hình khi cuộn.
 

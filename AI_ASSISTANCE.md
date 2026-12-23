@@ -8,4 +8,6 @@ Trong đợt phát hành Android 0.1.1, Codex bổ sung chế độ build cho Cl
 
 Với Android 0.1.2, Codex cập nhật hướng dẫn tải và sáu ảnh chụp từ bản APK đã ký trên Android 13. Bảo Anh duyệt giao diện mobile cuối cùng và chốt bản phát hành.
 
+Với Android 0.1.3, Codex cập nhật link tải và chụp lại Trang chủ cùng danh mục Cuộc thi trên APK đã ký, sau khi cài đè trên Android 13 và kiểm tra dữ liệu từ API production.
+
 Người phụ trách cần ghi phần đã tự thiết kế hoặc hiện thực, phiên bản đã kiểm chứng và mức đóng góp cuối cùng theo mục 5 của Assignment 3 sau khi review PR.
