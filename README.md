@@ -58,6 +58,6 @@ Tham khảo các trang [Partiful](https://partiful.com/) và [Luma](https://luma
 
 ## Git và bản phát hành
 
-Trần Nhật Bảo Anh phụ trách nội dung landing page và phát hành bản Assignment 3. [Phân công Assignment 3](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-handoff.md)
+Trần Nhật Bảo Anh phụ trách nội dung landing page và phát hành bản Assignment 3. [Phân công Assignment 3](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-handoff.md) · [Khai báo AI của landing page](AI_ASSISTANCE.md)
 
 Bản prototype của Assignment 2 được lưu tại [Multition trên Vercel](https://multition-web.vercel.app/).
